@@ -51,17 +51,20 @@ Windows 和 macOS 上常见的文件系统通常不区分文件名大小写，Li
 
 ## 练习：只在新目录中操作
 
-先回到主目录并创建专用练习目录：
+先回到主目录并创建专用练习目录。如果 `command-line-lab` 已经存在，换一个尚不存在的名称，例如 `command-line-lab-2`，并在后续命令中使用该名称。
 
 ```sh
 cd ~
 mkdir command-line-lab     # 相对路径创建一个新目录（make directory）
-cd command-line-lab        # 相对路径导航：进入新目录（change directory）
-pwd
-ls                         # 列出当前目录内容（list）（此时为空）
 ```
 
-如果 `command-line-lab` 已经存在，不要复用或删除它。换一个尚不存在的名称，例如 `command-line-lab-2`。
+确认创建成功后再进入目录。`pwd` 应显示新目录的路径，`ls` 应无输出。
+
+```sh
+cd command-line-lab        # 相对路径导航：进入新目录（change directory）
+pwd
+ls                         # 列出当前目录内容（list）
+```
 
 创建一个带空格的目录和一个空文件：
 
@@ -72,7 +75,7 @@ mkdir "space dir"
 New-Item note.txt -ItemType File
 ```
 
-```bash [Bash/Zsh]
+```sh [Linux/macOS]
 mkdir "space dir"
 touch note.txt
 ```
@@ -85,38 +88,41 @@ touch note.txt
 ls
 ```
 
-接着复制、移动并删除练习文件：
+接着复制、移动并删除练习文件。PowerShell 的 `mv` 和 `rm` 也接受这里用 `/` 分隔的路径。
 
 ```sh
 cp note.txt note-copy.txt   # 复制文件（copy）
 ls                          # 此时列出的文件应多了一个 note-copy.txt
 
-mv note-copy.txt "space dir\moved note.txt"  # 移动（move）
-ls                         # 此时列出的文件应只剩 note.txt
-ls "space dir"             # 列出 `space dir` 目录中的内容
+mv note-copy.txt "space dir/moved note.txt"  # 移动（move）
+ls                          # 应列出 note.txt 和 space dir
+ls "space dir"              # 应列出 moved note.txt
 
-rm "space dir\moved note.txt"   # 删除（remove）
-ls "space dir"             # 此时列出的文件应为空
+rm "space dir/moved note.txt"   # 删除（remove）
+ls "space dir"              # 此时目录应为空
 ```
 
-删除练习用目录及其中所有内容：
-
-```sh
-cd ..
-pwd       # 现在应当回到了用户主目录
-```
+清理前，用 `pwd` 确认你仍在练习目录。删除剩下的 `note.txt` 和空的 `space dir`，再回到主目录删除空的练习目录。最后一行使用你实际创建的目录名。
 
 ::: code-group
 
 ```powershell [PowerShell]
-rm -Recurse command-line-lab
+Remove-Item note.txt
+Remove-Item "space dir"
+cd ..
+Remove-Item command-line-lab
 ```
 
-```bash [Bash/Zsh]
-rm -r command-line-lab    # 递归地（recursively）删除目录及其中所有内容
+```sh [Linux/macOS]
+rm note.txt
+rmdir "space dir"
+cd ..
+rmdir command-line-lab
 ```
 
 :::
+
+如果 PowerShell 提示目录仍有子项，取消删除并检查目录内容。
 
 :::tip
 PowerShell 中 `mkdir`、`cp`、`mv`、`rm` 等都只是别名（Alias），实际调用的是 `New-Item`、`Copy-Item`、`Move-Item`、`Remove-Item` 等内置函数。它们的行为与 POSIX Shell 中的同名工具不完全相同。
