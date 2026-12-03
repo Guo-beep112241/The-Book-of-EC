@@ -41,3 +41,9 @@ Windows 10/11 上通常默认自带的 Shell 有 `cmd.exe` 和 PowerShell 5.1。
 ## 准备
 
 由于本节内容许多示例用到了 Git 作演示，推荐提前安装 [Git](https://git-scm.com/downloads) 并在终端中确认 `git --version` 能正确输出版本号。
+
+::: tip
+[unkernel](https://github.com/pithings/unkernel) 是一个编译到 WebAssembly 的 Linux 内核。手边没有 Linux 环境时，可以用它在浏览器里练习。
+
+[打开在线 Linux（unkernel）](https://unkernel.dev/)
+:::
