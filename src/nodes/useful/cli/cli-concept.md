@@ -1,4 +1,6 @@
-1. cli = Command-Line Interface， 命令行界面
+1. cli = Command-Line Interface， 命令行界面、
+
+    clt = Command-Line Tools, 命令行工具，基于cli的存在而存在。
 
     mcp = Model Context Protocol 模型上下文协议
 
